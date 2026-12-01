@@ -42,6 +42,8 @@
     { "source": "/treinador-mental-atletas", "destination": "/atendimento-individual-ac/", "permanent": true },
     { "source": "/treinador-mental-atletas/", "destination": "/atendimento-individual-ac/", "permanent": true },
     { "source": "/ementa-psicologia-esporte", "destination": "/ementa-psicologia-esporte/", "permanent": false },
+    { "source": "/ementa-pos-neurociencia", "destination": "/ementa-pos-neurociencia/", "permanent": false },
+    { "source": "/ementa-pos-neurociencia/obrigado", "destination": "/ementa-pos-neurociencia/obrigado/", "permanent": false },
     { "source": "/passe-profissional-lideranca-parental", "destination": "/passe-profissional-lideranca-parental/", "permanent": false },
     { "source": "/congresso-lideranca-parental-pais", "destination": "/congresso-lideranca-parental-pais/", "permanent": false },
     { "source": "/obrigado-congresso-lideranca-parental-pais", "destination": "/obrigado-congresso-lideranca-parental-pais/", "permanent": false },
