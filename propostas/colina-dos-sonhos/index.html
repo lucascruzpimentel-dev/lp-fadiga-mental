@@ -150,7 +150,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chart{margin-top:48px;background:rgba(11,22,48,.55);border:1px solid rgba(148,163,184,.22);border-radius:18px;padding:22px 22px 14px}
 .chart h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro);margin-bottom:12px;font-weight:600}
 .chart svg{width:100%;height:auto;display:block}
-.prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:700px;margin:48px auto 0}
+.prints{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:340px;margin:48px auto 0}
 .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .reel{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--linha);text-decoration:none;color:inherit;display:block;box-shadow:0 10px 26px rgba(19,35,63,.08)}
 .reel .c{position:relative;aspect-ratio:9/14;background:#000}
@@ -163,12 +163,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .aud b{font-family:var(--titulo);font-size:44px;color:var(--azul);display:block;line-height:1}
 .aud p{font-size:16px;color:var(--texto);margin-top:8px}
 
+.reels3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;align-items:end;max-width:900px;margin:0 auto}
+.reel.destaque{outline:3px solid var(--ouro);outline-offset:4px}
+.insta-cta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;max-width:900px;margin:56px auto 0;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:clamp(20px,4vw,36px)}
+.insta-cta .phone{width:240px}
 /* quem somos */
 .familia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .familia .ft{border-radius:22px;overflow:hidden;aspect-ratio:5/4;outline:1px solid rgba(214,180,94,.35);outline-offset:8px}
 .familia .ft img{width:100%;height:100%;object-fit:cover}
 .familia p{font-size:19px;color:var(--texto);margin-top:14px}
-.mayra{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:80px}
+.mayra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:80px}
 .fotos3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fotos3 img{width:100%;height:100%;object-fit:cover;border-radius:14px;aspect-ratio:3/4}
 .fotos3 img:first-child{grid-column:1/-1;aspect-ratio:16/10}
@@ -190,7 +194,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .etapa .w{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);font-weight:700}
 .etapa h3{font-size:20px;margin:6px 0}
 .etapa p{font-size:16px;color:var(--texto)}
-.regras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.regras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .regras div{background:var(--fundo);border-radius:16px;padding:20px}
 .regras h4{font-size:16px;margin-bottom:4px}
 .regras p{font-size:16px;color:var(--texto)}
@@ -222,6 +226,11 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
   .benef,.porque,.trio,.aud,.etapas,.regras,.creds,.ac-nums{grid-template-columns:minmax(0,1fr)}
   .selo-grid,.big,.familia,.mayra,.peca-corpo{grid-template-columns:minmax(0,1fr)}
   .reels,.slides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .reel.destaque{grid-column:1/-1}
+  .insta-cta{grid-template-columns:minmax(0,1fr);text-align:center}
+  .insta-cta .phone{margin:0 auto}
+  .insta-cta .acoes{justify-content:center}
   .prints{grid-template-columns:minmax(0,1fr)}
   .cred-linha{flex-direction:column;text-align:center}
   .troca,.garantia{grid-template-columns:1fr;gap:12px}
@@ -297,7 +306,7 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
       <ul class="benef">
         <li><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><strong>296 mil seguidores</strong><span>Pais, mães e famílias de atletas</span></div></li>
         <li><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>7,09 mi de visualizações</strong><span>Nos últimos 30 dias</span></div></li>
-        <li><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div><strong>Natal em família</strong><span>Mayra, Lucas e o Joaquim</span></div></li>
+        <li><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg></span><div><strong>Desde 2016</strong><span>Instituto Atleta Campeão</span></div></li>
         <li><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Público de SP e do Sul</strong><span>A poucas horas de Socorro</span></div></li>
       </ul>
     </div>
@@ -343,7 +352,7 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
     </div>
 
     <div class="porque">
-      <div><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><h3>Família de verdade</h3><p>Quem aparece somos nós: Mayra, Lucas e o Joaquim. Nada de cenário montado.</p></div>
+      <div><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><h3>Família de verdade</h3><p>Quem aparece é a nossa família, de verdade. Nada de cenário montado.</p></div>
       <div><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Foco nas crianças</h3><p>Nosso público são pais e mães. O que eles querem ver é o que o hotel oferece para os filhos.</p></div>
       <div><span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Na hora certa</h3><p>Duas peças saem logo depois do Natal, quando as famílias estão escolhendo onde passar as férias de janeiro.</p></div>
     </div>
@@ -358,7 +367,7 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
           <h4>Roteiro</h4>
           <ol class="cenas">
             <li><span><b>Gancho:</b> "Esse ano a gente fez um combinado: no Natal, o celular fica no quarto."</span></li>
-            <li><span><b>Chegada:</b> a estrada subindo a serra, a vista do alto e o Joaquim descobrindo o lugar.</span></li>
+            <li><span><b>Chegada:</b> a estrada subindo a serra, a vista do alto e a família descobrindo o lugar.</span></li>
             <li><span><b>O dia das crianças:</b> fazendinha, playground, pedalinho, passeio de charrete e piscina aquecida.</span></li>
             <li><span><b>A Mayra explica:</b> por que natureza, movimento e pai e mãe por perto fazem bem para a cabeça de uma criança.</span></li>
             <li><span><b>Fechamento:</b> o pôr do sol no mirante e o convite: "salva para planejar as férias da sua família".</span></li>
@@ -532,7 +541,6 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
     </div>
     <p class="src">Gráfico: visualizações diárias no Instagram (Metricool). O total de 7,09 mi inclui o Facebook.</p>
     <div class="prints">
-      <div><div class="phone"><img src="img/print-perfil-full.webp" alt="Print do perfil @atletacampeao" loading="lazy"></div><p class="phonecap">Perfil: 296 mil seguidores</p></div>
       <div><div class="phone"><img src="img/print-insights-top.webp" alt="Print dos conteúdos mais vistos" loading="lazy"></div><p class="phonecap">Conteúdos mais vistos e interações</p></div>
     </div>
   </div>
@@ -541,16 +549,24 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
 <section class="faixa claro">
   <div class="in">
     <div class="cab">
-      <p class="eyebrow">Reels que mais rodaram</p>
-      <h2 class="h2">O público assiste, salva e compartilha</h2>
+      <p class="eyebrow">A Mayra no Instagram</p>
+      <h2 class="h2">Conteúdo que roda, com o rosto da marca</h2>
     </div>
-    <div class="reels">
-      <a class="reel" href="https://www.instagram.com/reel/DfXCU7LHGHg/" target="_blank" rel="noopener"><div class="c"><img src="img/r1.webp" alt="Capa do Reel" loading="lazy"><span class="v">▶ 944 mil</span></div><div class="m"><b>59,7 mil</b> curtidas · <b>1.047</b> envios · <b>1.640</b> salvos</div></a>
-      <a class="reel" href="https://www.instagram.com/reel/DeRyNy3FDtw/" target="_blank" rel="noopener"><div class="c"><img src="img/r2.webp" alt="Capa do Reel" loading="lazy"><span class="v">▶ 512 mil</span></div><div class="m"><b>26 mil</b> curtidas · <b>883</b> envios · <b>1.083</b> salvos</div></a>
-      <a class="reel" href="https://www.instagram.com/reel/Dd9vXANBrns/" target="_blank" rel="noopener"><div class="c"><img src="img/r3.webp" alt="Capa do Reel" loading="lazy"><span class="v">▶ 317 mil</span></div><div class="m"><b>10,9 mil</b> curtidas · <b>354</b> envios · <b>538</b> salvos</div></a>
-      <a class="reel" href="https://www.instagram.com/reel/DgVsR2Ph4qk/" target="_blank" rel="noopener"><div class="c"><img src="img/r4.webp" alt="Capa do Reel" loading="lazy"><span class="v">▶ 169 mil</span></div><div class="m"><b>16,5 mil</b> curtidas · <b>1.692</b> envios · <b>1.781</b> salvos</div></a>
+    <div class="reels3">
+      <a class="reel destaque" href="https://www.instagram.com/reel/DcMkvHmBkCI/" target="_blank" rel="noopener"><div class="c"><img src="img/reel-mayra.webp" alt="Mayra em podcast" loading="lazy"><span class="v">▶ 125 mil</span></div><div class="m"><b>Mayra no podcast</b>, falando com pais de atletas</div></a>
+      <a class="reel" href="https://www.instagram.com/reel/DdcZ4-RB1c6/" target="_blank" rel="noopener"><div class="c"><img src="img/reel-v1.webp" alt="Capa do Reel" loading="lazy"><span class="v">▶ 2,78 mi</span></div><div class="m"><b>O Reel mais visto</b> dos últimos meses</div></a>
+      <a class="reel" href="https://www.instagram.com/reel/DckDpOwh6Re/" target="_blank" rel="noopener"><div class="c"><img src="img/reel-v2.webp" alt="Capa do Reel" loading="lazy"><span class="v">▶ 2,58 mi</span></div><div class="m"><b>2,58 milhões</b> de visualizações</div></a>
     </div>
-    <p class="src" style="text-align:center">Visualizações orgânicas de cada Reel (outubro e novembro de 2026). Toque para abrir no Instagram.</p>
+    <p class="src" style="text-align:center">Visualizações orgânicas no Instagram (agosto e setembro de 2026). Toque para abrir.</p>
+    <div class="insta-cta">
+      <div class="phone"><img src="img/print-perfil-full.webp" alt="Perfil @atletacampeao no Instagram" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Conheça o nosso Instagram</p>
+        <h2 class="h2">@atletacampeao</h2>
+        <p class="sub">Dá uma olhada no perfil e no tipo de conteúdo que a gente faz para pais, mães e atletas.</p>
+        <div class="acoes"><a class="btn" href="https://www.instagram.com/atletacampeao/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>Ver o Instagram</a></div>
+      </div>
+    </div>
     <div class="aud">
       <div><b>82%</b><p>dos seguidores têm entre 25 e 54 anos: a idade de quem decide as férias da família.</p></div>
       <div><b>92%</b><p>dos seguidores estão no Brasil, a maior parte em São Paulo e no Sul.</p></div>
@@ -565,8 +581,8 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
     <div class="ft"><img src="img/casal.webp" alt="Mayra e Lucas" loading="lazy"></div>
     <div>
       <p class="eyebrow">Quem somos</p>
-      <h2 class="h2">Mayra, Lucas e o Joaquim</h2>
-      <p>Somos a família por trás do Instituto Atleta Campeão. Já passamos pelo Colina dos Sonhos e escolhemos voltar para o Natal deste ano com o Joaquim, nosso filho.</p>
+      <h2 class="h2">Mayra e Lucas</h2>
+      <p>Somos a família por trás do Instituto Atleta Campeão. Já passamos pelo Colina dos Sonhos e escolhemos voltar para o Natal deste ano.</p>
       <p>É a mesma família que fala todos os dias com milhares de pais e mães sobre o que faz bem para a cabeça dos filhos.</p>
     </div>
   </div>
@@ -575,16 +591,13 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
 <section class="faixa escuro">
   <div class="in">
     <div class="mayra">
-      <div class="fotos3">
-        <img src="../assets/mayra-patinando-mundial.jpg" alt="Mayra patinando em um Mundial" loading="lazy">
-        <img src="../assets/mayra-premio-brasil-olimpico.jpg" alt="Mayra no Prêmio Brasil Olímpico" loading="lazy">
-        <img src="../assets/mayra-palestra-palco.jpg" alt="Mayra palestrando" loading="lazy">
-      </div>
       <div>
         <p class="eyebrow">Quem conduz</p>
         <h2 class="h2">Mayra Ramos</h2>
         <p class="sub">20 anos na Seleção Brasileira de Patinação Artística. Fundadora do Atleta Campeão.</p>
-        <div class="creds">
+      </div>
+      <div>
+        <div class="creds" style="margin-top:0">
           <div><b>Vice-campeã mundial</b><span>por equipes</span></div>
           <div><b>2x melhor do Brasil</b><span>eleita pelo Comitê Olímpico do Brasil</span></div>
           <div><b>Bronze no Pan</b><span>Jogos Pan-Americanos de Santo Domingo</span></div>
@@ -627,40 +640,22 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
   <div class="in">
     <div class="cab">
       <p class="eyebrow">Como funciona</p>
-      <h2 class="h2">Combinado simples, por escrito</h2>
+      <h2 class="h2">Simples, e combinado com vocês</h2>
     </div>
     <div class="etapas">
-      <div class="etapa"><span class="w">Antes</span><h3>Acerto</h3><p>Alinhamos as datas e o que o hotel quer destacar. Assinamos o termo de compromisso.</p></div>
+      <div class="etapa"><span class="w">Antes</span><h3>Acerto</h3><p>Conversamos, alinhamos as datas e o que o hotel quer destacar.</p></div>
       <div class="etapa"><span class="w">Durante a estadia</span><h3>Reel 1 e stories</h3><p>O Reel "Natal com menos tela" e os stories saem durante a hospedagem.</p></div>
       <div class="etapa"><span class="w">Depois do check-out</span><h3>Reel 2 e carrossel</h3><p>Saem em até 15 dias, quando as famílias planejam as férias de janeiro.</p></div>
     </div>
     <div class="regras">
       <div><h4>Perfil</h4><p>Tudo sai no @atletacampeao, em collab com o perfil do hotel.</p></div>
       <div><h4>Uso pelo hotel</h4><p>Reels, fotos e selo liberados nos canais e anúncios do hotel por 90 dias.</p></div>
-      <div><h4>Imagem do Joaquim</h4><p>Ele aparece nos nossos posts, mas o material cedido para anúncios não mostra o rosto dele.</p></div>
-      <div><h4>Aprovação</h4><p>O hotel vê cada conteúdo antes e pode pedir ajuste de informação.</p></div>
+            <div><h4>Aprovação</h4><p>O hotel vê cada conteúdo antes e pode pedir ajuste de informação.</p></div>
     </div>
     <div class="garantia">
       <b class="n">20 mil+</b>
       <p><b>Garantia de mais de 20 mil visualizações em cada Reel.</b> Se algum ficar abaixo disso, a gente impulsiona por nossa conta até passar da meta.</p>
     </div>
-    <div class="troca">
-      <span class="benef-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>
-      <p>Em troca: hospedagem da nossa família no <b>pacote de Natal 2026</b>, nas datas que combinarmos, para <b>2 adultos e 1 criança</b>.</p>
-    </div>
-    <details>
-      <summary>Ver o termo de compromisso (minuta)</summary>
-      <ol>
-        <li><b>Hospedagem.</b> O Hotel cede, em permuta, a hospedagem do pacote de Natal 2026, nas datas combinadas entre as partes, para 2 adultos e 1 criança, nas condições do pacote. Despesas fora do pacote ficam por conta dos hóspedes.</li>
-        <li><b>Entregas.</b> O Atleta Campeão publica no @atletacampeao, em collab com @hotelfazendacolinadossonhos: 2 Reels, 1 carrossel com fotos da família na estadia e stories durante a hospedagem, com marcação do Hotel, e entrega a arte do selo de parceria.</li>
-        <li><b>Prazos.</b> 1 Reel e os stories durante a estadia; o outro Reel e o carrossel em até 15 dias após o check-out.</li>
-        <li><b>Garantia.</b> Cada Reel deve passar de 20.000 visualizações. Se não atingir organicamente, o Atleta Campeão impulsiona por conta própria até atingir a meta.</li>
-        <li><b>Uso de imagem e do selo.</b> O Hotel pode republicar os Reels e as fotos e usar o selo nos próprios canais e em anúncios por 90 dias a partir de cada publicação, sem custo adicional e com crédito ao Atleta Campeão. Material com o rosto do filho do casal não pode ser usado em anúncios.</li>
-        <li><b>Conteúdo.</b> O Hotel pode revisar cada conteúdo antes da publicação para corrigir informações. Linguagem e edição são do Atleta Campeão.</li>
-        <li><b>Privacidade.</b> As gravações evitam o rosto de outros hóspedes, em especial crianças.</li>
-        <li><b>Cancelamento.</b> Se a hospedagem não acontecer por decisão de qualquer das partes, as entregas deixam de ser devidas, sem multa.</li>
-      </ol>
-    </details>
   </div>
 </section>
 
@@ -668,8 +663,8 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
 <section class="faixa escuro fim">
   <div class="in">
     <p class="eyebrow">Vamos juntos?</p>
-    <h2 class="h2">Vai ser um prazer voltar ao Colina, agora como parceiros.</h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto;max-width:60ch">Como o Natal está perto, se fizer sentido para vocês, a gente acerta as datas e assina o termo ainda esta semana.</p>
+    <h2 class="h2">Vamos fazer esse Natal acontecer juntos?</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;max-width:60ch">Se a ideia fizer sentido para vocês, chama a gente no WhatsApp e a gente monta o formato junto.</p>
     <div class="acoes"><a class="btn" href="https://wa.me/5511966467934?text=Oi!%20Vi%20a%20proposta%20Atleta%20Campe%C3%A3o%20%C3%97%20Colina%20dos%20Sonhos" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg>Responder pelo WhatsApp</a></div>
   </div>
 </section>
