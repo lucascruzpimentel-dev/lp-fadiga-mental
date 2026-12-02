@@ -173,6 +173,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .familia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .familia .ft{border-radius:22px;overflow:hidden;aspect-ratio:5/4;outline:1px solid rgba(214,180,94,.35);outline-offset:8px}
 .familia .ft img{width:100%;height:100%;object-fit:cover}
+.hosp-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.hosp-fotos figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4}
+.hosp-fotos img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hosp-nota{margin-top:22px;padding:16px 20px;border-left:3px solid #d6b45e;background:rgba(214,180,94,.10);border-radius:0 12px 12px 0;font-weight:600}
 .familia p{font-size:19px;color:var(--texto);margin-top:14px}
 .mayra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:80px}
 .fotos3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -580,11 +584,18 @@ footer{background:#0b1630;color:#8fa0bd;font-size:14px;text-align:center;padding
 <!-- 5. QUEM SOMOS -->
 <section class="faixa" id="quem-somos">
   <div class="in familia">
-    <div class="ft"><img src="img/casal.webp" alt="Mayra e Lucas" loading="lazy"></div>
     <div>
-      <p class="eyebrow">Quem somos</p>
+      <div class="ft"><img src="img/hosp-casal.webp" alt="Mayra e Lucas no Colina dos Sonhos" loading="lazy"></div>
+      <div class="hosp-fotos">
+        <figure><img src="img/hosp-cavalo.webp" alt="Mayra na cavalgada do Colina dos Sonhos" loading="lazy"></figure>
+        <figure><img src="img/hosp-avestruz.webp" alt="Lucas com o avestruz do Colina dos Sonhos" loading="lazy"></figure>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Quem somos · Já somos hóspedes</p>
       <h2 class="h2">Mayra e Lucas</h2>
-      <p>Somos a família por trás do Instituto Atleta Campeão. Já passamos pelo Colina dos Sonhos e escolhemos voltar para o Natal deste ano.</p>
+      <p>Somos a família por trás do Instituto Atleta Campeão. Já nos hospedamos no Colina dos Sonhos mais de uma vez, e as fotos ao lado são dessas estadias. Escolhemos voltar para o Natal deste ano.</p>
+      <p class="hosp-nota">Sempre que viemos, trouxemos amigos e familiares junto. O Colina já faz parte da nossa história.</p>
       <p>É a mesma família que fala todos os dias com milhares de pais e mães sobre o que faz bem para a cabeça dos filhos.</p>
     </div>
   </div>
