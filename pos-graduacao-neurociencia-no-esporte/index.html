@@ -1558,6 +1558,25 @@
       line-height: 1.4;
     }
 
+    /* Módulos T06 */
+    .fase-head { margin: 2.75rem 0 1.1rem; }
+    .fase-head span { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--color-accent); border-radius: 999px; padding: .3rem .8rem; }
+    .fase-head h3 { margin: .6rem 0 .15rem; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+    .fase-head p { margin: 0; color: var(--color-slate-600); }
+    .modn-grid { display: grid; gap: 1.15rem; }
+    @media (min-width: 640px) { .modn-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .modn-grid { grid-template-columns: repeat(3, 1fr); } }
+    .modn { background: #fff; border: 1px solid var(--color-slate-200); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+    .modn img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0b1230; }
+    .modn__body { padding: 1.05rem 1.2rem 1.3rem; }
+    .modn__num { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+    .modn h4 { margin: .3rem 0 .4rem; font-size: 1.08rem; line-height: 1.3; }
+    .modn p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--color-slate-600); }
+    @media (min-width: 640px) {
+      .modn-grid--one { grid-template-columns: 1fr; }
+      .modn-grid--one .modn { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+
     /* Modules */
     .mod-grid {
       display: grid;
@@ -2452,9 +2471,14 @@
   <div class="site-head" id="site-head">
     <div class="promo-countdown" role="region" aria-label="Oferta por tempo limitado">
       <div class="promo-countdown__inner">
-        <span class="promo-countdown__text">Oferta exclusiva em parcelas de até 18x - somente até domingo dia 12.04 às 23:59h</span>
-        <span class="promo-countdown__timer" id="promo-countdown-timer">
-          <time class="promo-countdown__clock" datetime="2026-04-12T23:59:59-03:00">
+        <span class="promo-countdown__text">Condição especial por tempo limitado: de 18x&nbsp;R$&nbsp;450 por 18x&nbsp;R$&nbsp;197, ou de R$&nbsp;7.000 por R$&nbsp;2.500 à vista</span>
+        <span class="promo-countdown__timer" id="promo-countdown-timer" style="display:none">
+          <time class="promo-countdown__clock" datetime="2026-12-31T23:59:59-03:00">
+            <span class="promo-clock__part">
+              <span class="promo-clock__value" id="promo-countdown-d">0</span><span class="promo-clock__suffix-desktop">d</span>
+              <span class="promo-clock__label">dias</span>
+            </span>
+            <span class="promo-clock__sep" aria-hidden="true">:</span>
             <span class="promo-clock__part">
               <span class="promo-clock__value" id="promo-countdown-h">0</span><span class="promo-clock__suffix-desktop">h</span>
               <span class="promo-clock__label">horas</span>
@@ -2476,7 +2500,7 @@
     <nav class="site-nav" aria-label="Navegação principal">
       <div class="site-nav__inner">
         <a class="site-nav__brand" href="#topo">
-          <img src="assets/logo-atleta-campeao.png" width="180" height="40" alt="Instituto Atleta Campeão" decoding="async">
+          <img src="assets/logo-instituto-ac-branca.png" width="976" height="265" alt="Instituto Atleta Campeão" decoding="async">
         </a>
         <div class="site-nav__mid">
           <ul class="site-nav__links">
@@ -2536,7 +2560,7 @@
             </li>
             <li class="benefit-card">
               <span class="benefit-card__icon" aria-hidden="true"><iconify-icon icon="lucide:calendar"></iconify-icon></span>
-              <div class="benefit-card__text"><strong>18 meses</strong><span>1 sábado por mês, na sua rotina</span></div>
+              <div class="benefit-card__text"><strong>12 meses</strong><span>1 sábado por mês, na sua rotina</span></div>
             </li>
             <li class="benefit-card">
               <span class="benefit-card__icon" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>
@@ -2676,7 +2700,6 @@
         </header>
         <p class="pull-quote" style="text-align:center;max-width:800px;margin-left:auto;margin-right:auto;">Clubes contratam quem tem especialização. Pais buscam treinamento mental. Academias querem o diferencial.</p>
         <p class="prose">E o profissional que já se certificou — mesmo que saiba menos que você — está fechando os clientes que deveriam ser seus. <strong>Conhecimento sem certificação tem teto.</strong> Especialização abre portas que talento sozinho não abre.</p>
-        <p class="note">Quando tiver números de egressos ou cases, inclua aqui como prova de movimento do mercado.</p>
       </div>
     </section>
 
@@ -2735,155 +2758,122 @@
     <section class="band band--mist" id="modulos" aria-labelledby="t-mod">
       <div class="inner">
         <header class="section-head">
-          <p class="eyebrow" id="t-mod">Grade · 18 módulos</p>
+          <p class="eyebrow" id="t-mod">Grade · 3 fases · 13 módulos</p>
           <h2>Neurociência e treino mental que você sabe onde usar</h2>
           <p class="lead">Cada etapa deixa claro o que você domina ao final — e em qual situação real isso entra: atleta, equipe, família ou sua própria carreira. Menos ementa genérica, mais clareza para agir na semana seguinte.</p>
         </header>
-        <div class="mod-grid">
-          <div class="mod">
-            <span class="mod__num">01</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo01.avif" loading="lazy" width="320" height="180" alt="Módulo 01" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Princípios Básicos</h4>
-              <p>Fundamentos essenciais para iniciar no treinamento mental.</p>
+        <div class="fase-head"><span>Fase 1</span><h3>Repertório científico</h3><p>Entender o cérebro do atleta</p></div>
+        <div class="modn-grid">
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo01.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 01</span>
+              <h4>Neurofisiologia do cérebro</h4>
+              <p>Neurônios, sinapses, controle motor e aprendizagem motora.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">02</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo02.avif" loading="lazy" width="320" height="180" alt="Módulo 02" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Grupos e Equipes</h4>
-              <p>Dinâmicas para coesão, liderança e resiliência coletiva.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo02.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 02</span>
+              <h4>Circuitos neurais no cérebro do atleta</h4>
+              <p>Áreas motoras, núcleos da base, amígdala, hipotálamo e córtex pré-frontal.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">03</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo03.avif" loading="lazy" width="320" height="180" alt="Módulo 03" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Fisiologia do Treinamento</h4>
-              <p>Calibrar carga física e estado mental para extrair o melhor do atleta.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo03.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 03</span>
+              <h4>Neurociência do sono</h4>
+              <p>Estágios do sono, ritmo circadiano, distúrbios e higiene do sono.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">04</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo04.avif" loading="lazy" width="320" height="180" alt="Módulo 04" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>O Jovem e o Contexto da Família</h4>
-              <p>Protocolo para pais ansiosos virarem aliados do desenvolvimento.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo04.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 04</span>
+              <h4>Neurociência da respiração</h4>
+              <p>Respiração, sistema nervoso autônomo e protocolos para foco e controle emocional.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">05</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo05.avif" loading="lazy" width="320" height="180" alt="Módulo 05" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Psicologia</h4>
-              <p>Bases psicológicas aplicadas ao esporte de alto rendimento.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo05.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 05</span>
+              <h4>Neurociência da motivação</h4>
+              <p>Dopamina, sistema de recompensa e como sustentar o engajamento do atleta.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">06</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo06.avif" loading="lazy" width="320" height="180" alt="Módulo 06" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Introdução à Neurociência</h4>
-              <p>Base sólida para fundamentar cada protocolo à frente.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo06.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 06</span>
+              <h4>Fadiga mental e performance</h4>
+              <p>Carga cognitiva, tomada de decisão, tempo de reação e recuperação mental.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">07</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo07.png" loading="lazy" width="320" height="180" alt="Módulo 07" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Neurociência do Sono</h4>
-              <p>A importância do sono na recuperação e performance do atleta.</p>
+          </article>
+        </div>
+        <div class="fase-head"><span>Fase 2</span><h3>Ferramentas práticas</h3><p>Saber o que fazer com cada atleta</p></div>
+        <div class="modn-grid">
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo07.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 07</span>
+              <h4>Estimulação cerebral não invasiva</h4>
+              <p>tDCS: o que a evidência mostra, protocolos e cuidados éticos.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">08</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo08.avif" loading="lazy" width="320" height="180" alt="Módulo 08" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Neurociência Aplicada ao Esporte</h4>
-              <p>Pressão, medo, derrota — o que fazer em cada cenário.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo08.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 08</span>
+              <h4>Habilidades perceptivo-cognitivas</h4>
+              <p>Atenção, memória de trabalho, antecipação e tomada de decisão: conceitos e medidas.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">09</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo09.png" loading="lazy" width="320" height="180" alt="Módulo 09" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Estimulação Não Invasiva</h4>
-              <p>Tecnologias de ponta para otimização do desempenho cerebral.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo09.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 09</span>
+              <h4>Treino perceptivo-cognitivo</h4>
+              <p>Dentro e fora de campo: softwares, vídeo, realidade virtual e tarefas em contexto de jogo.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">10</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo10.jpg" loading="lazy" width="320" height="180" alt="Módulo 10" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Fadiga Mental</h4>
-              <p>Como identificar, prevenir e tratar o esgotamento mental.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo10.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 10</span>
+              <h4>Tempo de telas</h4>
+              <p>O cérebro do atleta na era digital e protocolos de higiene digital com atletas, pais e treinadores.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">11</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo11.avif" loading="lazy" width="320" height="180" alt="Módulo 11" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Treinamento Mental Pré e Pós Competição</h4>
-              <p>Roteiro das 24h anteriores e como processar derrota sem perder confiança.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo11.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 11</span>
+              <h4>Auxílios ergogênicos</h4>
+              <p>Cafeína, creatina, ômega-3 e estratégias de comportamento que modulam a cognição.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">12</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo12.png" loading="lazy" width="320" height="180" alt="Módulo 12" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Tempo de Telas e Performance</h4>
-              <p>O impacto dos dispositivos digitais no foco e na recuperação.</p>
+          </article>
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo12.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 12</span>
+              <h4>Mensuração na prática</h4>
+              <p>Rastreamento ocular (eye tracking) e dados para avaliar foco e antecipação.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">13</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo13.png" loading="lazy" width="320" height="180" alt="Módulo 13" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Perceptivo Cognitivas</h4>
-              <p>Atenção, decisão e controle inibitório em alta performance.</p>
+          </article>
+        </div>
+        <div class="fase-head"><span>Fase 3</span><h3>Posicionamento e autoridade</h3><p>Ser procurado por atletas e clubes</p></div>
+        <div class="modn-grid modn-grid--one">
+          <article class="modn">
+            <img src="assets/modulos-t06/modulo13.jpg" width="960" height="540" fetchpriority="low" decoding="async" alt="">
+            <div class="modn__body">
+              <span class="modn__num">Módulo 13</span>
+              <h4>Como oferecer serviços de neurociência para clubes e equipes</h4>
+              <p>Diagnosticar o que a equipe precisa, montar e precificar a proposta, apresentar para a comissão técnica e a diretoria e medir resultado para renovar o contrato.</p>
             </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">14</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo14.avif" loading="lazy" width="320" height="180" alt="Módulo 14" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Treinamento Cognitivo</h4>
-              <p>Exercícios práticos para melhorar o tempo de reação e a tomada de decisão.</p>
-            </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">15</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo15.avif" loading="lazy" width="320" height="180" alt="Módulo 15" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Coach Esportivo</h4>
-              <p>Ferramentas com método, não improviso, para guiar atletas.</p>
-            </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">16</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo16.avif" loading="lazy" width="320" height="180" alt="Módulo 16" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Treinamento Mental na Rotina do Atleta</h4>
-              <p>Protocolos diários que o atleta realmente segue.</p>
-            </div>
-          </div>
-          <div class="mod">
-            <span class="mod__num">17</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo17.avif" loading="lazy" width="320" height="180" alt="Módulo 17" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Como Criar Palestras e Workshops</h4>
-              <p>Modelos prontos para clubes, academias e federações.</p>
-            </div>
-          </div>
-          <div class="mod mod-highlight" id="modulo-18">
-            <span class="mod__num">18</span>
-            <div class="mod__thumb"><img src="assets/modulos/modulo18.avif" loading="lazy" width="320" height="180" alt="Módulo 18" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
-            <div class="mod__body">
-              <h4>Posicionamento e Autoridade</h4>
-              <p>Presença como especialista, captação de clientes e carreira de referência.</p>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2992,7 +2982,7 @@
                 <span class="behind-metric__desc">docência com titulação e atuação em campo</span>
               </div>
               <div class="behind-metric">
-                <span class="behind-metric__val behind-metric__val--sm">18 meses</span>
+                <span class="behind-metric__val behind-metric__val--sm">12 meses</span>
                 <span class="behind-metric__desc">formato pensado para quem já está no mercado</span>
               </div>
             </div>
@@ -3003,7 +2993,7 @@
           <article class="behind-card behind-card--inst">
             <span class="behind-badge">Referência em treinamento mental desde · 2016</span>
             <div class="behind-logo-ring">
-              <img src="assets/logo_dourada_ac.png" width="200" height="200" alt="Instituto Atleta Campeão" loading="lazy" decoding="async">
+              <img src="assets/icone-ac-dourado.png" width="452" height="480" alt="Instituto Atleta Campeão" loading="lazy" decoding="async">
             </div>
             <span class="behind-label">A INSTITUIÇÃO</span>
             <h3>Instituto Atleta Campeão</h3>
@@ -3090,7 +3080,7 @@
             <ul class="roi-benefits" role="list">
               <li>
                 <iconify-icon icon="lucide:layers" aria-hidden="true"></iconify-icon>
-                <span><strong>18 módulos</strong> e <strong>360 horas</strong>, com foco em aplicação prática no esporte.</span>
+                <span><strong>13 módulos</strong> em 3 fases e <strong>360 horas</strong>, com foco em aplicação prática no esporte.</span>
               </li>
               <li>
                 <iconify-icon icon="lucide:graduation-cap" aria-hidden="true"></iconify-icon>
@@ -3141,7 +3131,7 @@
               </li>
               <li style="display: flex; align-items: center; gap: 1rem;">
                 <iconify-icon icon="lucide:laptop" style="color: var(--color-cta); font-size: 1.5rem;"></iconify-icon>
-                <span>18 Meses para finalizar</span>
+                <span>12 meses de curso</span>
               </li>
               <li style="display: flex; align-items: center; gap: 1rem;">
                 <iconify-icon icon="lucide:calendar" style="color: var(--color-cta); font-size: 1.5rem;"></iconify-icon>
@@ -3160,14 +3150,14 @@
             <!-- Card 1: Mensal -->
             <div style="flex: 1; min-width: 250px; background: #ffffff; border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; color: #0b1f40; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
               <h4 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 2rem; text-transform: uppercase;">Investimento<br>Mensal</h4>
-              <p id="matricula-preco-parcelado" style="font-size: 2rem; font-weight: 800; margin-bottom: 2rem; color: #0b1f40;">18x R$ 297,00</p>
-              <a id="matricula-link-parcelado" href="https://chk.eduzz.com/6W48A2B30Z" class="btn btn--primary" style="display: block; width: 100%; margin-bottom: 1.5rem; background-color: var(--color-cta); color: #ffffff; text-decoration: none; padding: 1rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; transition: background-color 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);">Quero me inscrever</a>
+              <p class="preco-de" style="font-size:1.05rem;margin:0 0 .35rem;color:#64748b;">de <s style="color:var(--color-price-old);">18x R$ 450,00</s> por</p>
+              <p id="matricula-preco-parcelado" style="font-size: 2rem; font-weight: 800; margin-bottom: 2rem; color: #0b1f40;">18x R$ 197,00</p>
+              <a id="matricula-link-parcelado" href="https://chk.eduzz.com/69K125ZEWO" class="btn btn--primary" style="display: block; width: 100%; margin-bottom: 1.5rem; background-color: var(--color-cta); color: #ffffff; text-decoration: none; padding: 1rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; transition: background-color 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);">Quero me inscrever</a>
               <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center; opacity: 0.6; font-size: 0.8rem;">
                 <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
                   <iconify-icon icon="fa-brands:cc-visa" style="font-size: 1.5rem;"></iconify-icon>
                   <iconify-icon icon="fa-brands:cc-mastercard" style="font-size: 1.5rem;"></iconify-icon>
                   <iconify-icon icon="fa-brands:cc-amex" style="font-size: 1.5rem;"></iconify-icon>
-                  <iconify-icon icon="fa-brands:pix" style="font-size: 1.5rem;"></iconify-icon>
                 </div>
                 <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 0.5rem;">
                   <span style="display: flex; align-items: center; gap: 0.2rem;"><iconify-icon icon="lucide:shield-check"></iconify-icon> Compra Segura</span>
@@ -3179,8 +3169,9 @@
             <!-- Card 2: À Vista -->
             <div style="flex: 1; min-width: 250px; background: #ffffff; border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; color: #0b1f40; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
               <h4 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 2rem; text-transform: uppercase;">Investimento<br>À Vista</h4>
-              <p id="matricula-preco-vista" style="font-size: 2rem; font-weight: 800; margin-bottom: 2rem; color: #0b1f40;">R$ 3.500,00</p>
-              <a id="matricula-link-vista" href="https://chk.eduzz.com/8WPAVQ73WP" class="btn btn--primary" style="display: block; width: 100%; margin-bottom: 1.5rem; background-color: var(--color-cta); color: #ffffff; text-decoration: none; padding: 1rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; transition: background-color 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);">Quero me inscrever</a>
+              <p class="preco-de" style="font-size:1.05rem;margin:0 0 .35rem;color:#64748b;">de <s style="color:var(--color-price-old);">R$ 7.000,00</s> por</p>
+              <p id="matricula-preco-vista" style="font-size: 2rem; font-weight: 800; margin-bottom: 2rem; color: #0b1f40;">R$ 2.500,00</p>
+              <a id="matricula-link-vista" href="https://chk.eduzz.com/qqditx7x" class="btn btn--primary" style="display: block; width: 100%; margin-bottom: 1.5rem; background-color: var(--color-cta); color: #ffffff; text-decoration: none; padding: 1rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; transition: background-color 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);">Quero me inscrever</a>
               <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center; opacity: 0.6; font-size: 0.8rem;">
                 <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
                   <iconify-icon icon="fa-brands:cc-visa" style="font-size: 1.5rem;"></iconify-icon>
@@ -3209,7 +3200,6 @@
         <div class="guarantee">
           <iconify-icon icon="lucide:shield-check" aria-hidden="true"></iconify-icon>
           <p>Você tem <strong>7 dias</strong> para acessar o conteúdo, entrar nas primeiras aulas e ver se a metodologia combina com a sua carreira. Se não for o que esperava, devolvemos o investimento — sem burocracia.</p>
-          <p style="font-size:0.88rem;font-weight:400;"><em>(Ajuste o prazo conforme contrato oficial.)</em></p>
           <p>Alunos que ficam porque <strong>querem</strong> ficar.</p>
         </div>
       </div>
@@ -3366,7 +3356,7 @@
     <div class="site-footer__wrap">
       <div class="site-footer__grid">
         <div class="site-footer__col site-footer__col--brand">
-          <img class="site-footer__logo" src="assets/logo-atleta-campeao.png" width="180" height="40" alt="Instituto Atleta Campeão">
+          <img class="site-footer__logo" src="assets/logo-instituto-ac-branca.png" width="976" height="265" alt="Instituto Atleta Campeão">
           <p class="site-footer__desc">A maior referência nacional em treinamento mental e emocional para atletas. Transformando dados da neurociência em resultados reais no esporte desde 2016.</p>
           <div class="site-footer__social">
             <a href="https://www.instagram.com/atletacampeao" target="_blank" rel="noopener noreferrer" aria-label="Instagram Atleta Campeão">
@@ -3425,8 +3415,8 @@
       <div class="site-footer__bottom">
         <p class="site-footer__copyright">© <span id="y"></span> Instituto Atleta Campeão. Todos os direitos reservados.</p>
         <div class="site-footer__legal">
-          <a href="#">Termos de uso</a>
-          <a href="#">Política de privacidade</a>
+          <a href="/termos-de-uso/">Termos de uso</a>
+          <a href="/politica-de-privacidade/">Política de privacidade</a>
         </div>
       </div>
     </div>
@@ -3434,7 +3424,8 @@
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
   <script>
   (function () {
-    var deadline = new Date('2026-04-12T23:59:59-03:00');
+    var deadline = new Date('2026-12-31T23:59:59-03:00');
+    var dEl = document.getElementById('promo-countdown-d');
     var hEl = document.getElementById('promo-countdown-h');
     var mEl = document.getElementById('promo-countdown-m');
     var sEl = document.getElementById('promo-countdown-s');
@@ -3459,14 +3450,13 @@
 
     function applyPostPromoPricing() {
       if (pricingDone) return;
-      var pParc = document.getElementById('matricula-preco-parcelado');
-      var aParc = document.getElementById('matricula-link-parcelado');
-      var pVista = document.getElementById('matricula-preco-vista');
-      var aVista = document.getElementById('matricula-link-vista');
-      if (pParc) pParc.textContent = POST_PROMO.parcelado.label;
-      if (aParc) aParc.setAttribute('href', POST_PROMO.parcelado.href);
-      if (pVista) pVista.textContent = POST_PROMO.vista.label;
-      if (aVista) aVista.setAttribute('href', POST_PROMO.vista.href);
+      ['parcelado', 'vista'].forEach(function (k) {
+        var p = document.getElementById('matricula-preco-' + k);
+        var a = document.getElementById('matricula-link-' + k);
+        if (p) p.textContent = POST_PROMO[k].label;
+        if (a) a.setAttribute('href', POST_PROMO[k].href);
+      });
+      document.querySelectorAll('.preco-de').forEach(function (e) { e.hidden = true; });
       if (promoBarEl) promoBarEl.hidden = true;
       pricingDone = true;
       syncSiteHeadOffset();
@@ -3488,10 +3478,12 @@
         return;
       }
       var s = Math.floor(ms / 1000);
-      var h = Math.floor(s / 3600);
+      var d = Math.floor(s / 86400);
+      var h = Math.floor((s % 86400) / 3600);
       var m = Math.floor((s % 3600) / 60);
       var sec = s % 60;
-      hEl.textContent = String(h);
+      if (dEl) dEl.textContent = String(d);
+      hEl.textContent = pad2(h);
       mEl.textContent = pad2(m);
       sEl.textContent = pad2(sec);
     }
