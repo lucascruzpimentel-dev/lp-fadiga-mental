@@ -37,13 +37,12 @@ h1{font:900 clamp(1.7rem,6.5vw,2.3rem)/1.12 'Barlow',system-ui,sans-serif;color:
 <body><main><img class="logo" src="/reuniao-pos-neuro/assets/logo-dourado.webp" alt="Instituto Atleta Campeão">
 <div class="card"><span class="ok">Inscrição confirmada</span><h1>Falta 1 passo: entre no grupo</h1>
 <p>O link da sala será enviado <strong>somente no grupo de WhatsApp</strong> da reunião.</p>
-<a class="btn" id="ir" href="#">Entrar no grupo de WhatsApp</a>
+<a class="btn" id="ir" href="https://chat.whatsapp.com/BlVuLy8ZYAbAM4yD0fskrJ">Entrar no grupo de WhatsApp</a>
 <div class="barra" aria-hidden="true"><i id="fill"></i></div><p id="aviso" role="status">Abrindo o grupo automaticamente...</p></div>
 <p class="data"><b>Segunda-feira, 28/12, às 20h</b><br>Horário de Brasília · online e ao vivo</p></main>
 <script>
-/* LINK DO GRUPO: preencher antes de publicar. Vazio = a página não redireciona. */
-var GRUPO='';
+/* LINK DO GRUPO da reunião de 28/12. Trocar aqui se o grupo encher. */
+var GRUPO='https://chat.whatsapp.com/BlVuLy8ZYAbAM4yD0fskrJ';
 (function(){var a=document.getElementById('aviso'),f=document.getElementById('fill');
-if(!GRUPO){a.textContent='RASCUNHO: falta o link do grupo.';return}
 document.getElementById('ir').href=GRUPO;var t0=Date.now(),t=setInterval(function(){var k=Math.min((Date.now()-t0)/5000,1);f.style.width=k*100+'%';if(k===1){clearInterval(t);a.textContent='Se o grupo não abriu, toque no botão acima.';location.href=GRUPO}},50)})();
 </script></body></html>
