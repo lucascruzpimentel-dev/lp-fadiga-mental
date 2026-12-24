@@ -82,7 +82,7 @@ section.s{padding:60px 0}.cz{background:var(--surface)}
 <label>Nome completo<input name="nome" autocomplete="name" maxlength="200" required></label>
 <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
 <label>WhatsApp com DDD<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(11) 99999-9999" required></label>
-<label>Você já tem graduação concluída?<select name="graduacao" required><option value="">Selecione</option><option>Sim, em Educação Física</option><option>Sim, em Psicologia</option><option>Sim, em outra área</option><option>Estou cursando</option><option>Não tenho</option></select></label>
+<label>Você já tem graduação concluída?<select name="graduacao" required><option value="">Selecione</option><option value="1">Sim, em Educação Física</option><option value="2">Sim, em Psicologia</option><option value="3">Sim, em outra área</option><option value="4">Estou cursando</option><option value="5">Não tenho</option></select></label>
 <div class="isca" aria-hidden="true"><label>Site<input name="_site" tabindex="-1" autocomplete="off"></label></div>
 <p class="erro" id="erro" role="alert" hidden></p>
 <button class="btn" type="submit">Participar da reunião</button>
@@ -121,9 +121,9 @@ f.addEventListener('submit',function(ev){ev.preventDefault();if(b.disabled)retur
 new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});var n=d.whatsapp.replace(/\D/g,'');
 if(n.length<10||n.length>15)return falhar('Confira o WhatsApp: digite o número com DDD.');
 var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))d[k]=q.get(k)});
-d.pagina=location.origin+location.pathname;b.disabled=true;b.textContent='Enviando...';
+d.pagina=location.origin+location.pathname+'?graduacao='+d.graduacao;delete d.graduacao;b.disabled=true;b.textContent='Enviando...';
 fetch(f.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-.then(function(r){if(!r.ok)return falhar(r.j.erro||'Não foi possível concluir agora. Tente de novo em instantes.');location.href='/reuniao-pos-neuro/grupo/'})
+.then(function(r){if(!r.ok)return falhar(r.j.erro||'Não foi possível concluir agora. Tente de novo em instantes.');try{sessionStorage.setItem('reuniao_inscrito','1')}catch(x){}location.href='/reuniao-pos-neuro/grupo/'})
 .catch(function(){falhar('Não foi possível concluir agora. Confira a internet e tente de novo.')})});
 addEventListener('pageshow',function(){b.disabled=false;b.textContent=tx});
 })();

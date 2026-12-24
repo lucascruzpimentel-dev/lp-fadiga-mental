@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Inscrição confirmada | Atleta Campeão</title><link rel="icon" href="/reuniao-pos-neuro/assets/favicon-novo.png">
+<title>Falta 1 passo: entre no grupo | Atleta Campeão</title><link rel="icon" href="/reuniao-pos-neuro/assets/favicon-novo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow:wght@800;900&display=swap" rel="stylesheet">
 <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -18,14 +20,30 @@
   src="https://www.facebook.com/tr?id=1675439549310048&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-<script>fbq('track','Lead');</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;background:#001c44;color:#fff;text-align:center}main{max-width:520px}img{height:56px;margin:0 auto 26px;display:block}h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;margin:0 0 12px}p{line-height:1.6;color:rgba(255,255,255,.86)}a{display:block;background:#0b7a3b;color:#fff;font-weight:700;padding:18px;border-radius:12px;text-decoration:none;margin-top:22px}</style></head>
-<body><main><img src="/reuniao-pos-neuro/assets/logo-dourado.webp" alt="Instituto Atleta Campeão"><h1>Inscrição confirmada. Falta entrar no grupo.</h1>
-<p>O link da sala será enviado no grupo de WhatsApp. A reunião é na segunda, 28/12, às 20h.</p><p id="aviso">Abrindo o grupo em alguns segundos...</p>
-<a id="ir" href="#">Entrar no grupo de WhatsApp</a></main>
+<script>
+/* Lead só para quem acabou de se inscrever. Quem chega pelo botão do WhatsApp não conta de novo. */
+try{if(sessionStorage.getItem('reuniao_inscrito')){sessionStorage.removeItem('reuniao_inscrito');fbq('track','Lead')}}catch(e){}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 20px;font-family:'Inter',system-ui,sans-serif;background:linear-gradient(rgba(0,28,68,.93),rgba(0,28,68,.97)),url(/reuniao-pos-neuro/assets/hero.webp) center/cover #001c44;color:#fff}
+main{width:min(560px,100%);text-align:center}.logo{height:52px;margin:0 auto 26px;display:block}
+.card{background:#fff;color:#303030;border-radius:20px;padding:32px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ok{display:inline-block;background:#e6f0ff;color:#0f49b8;font-weight:700;font-size:14px;border-radius:99px;padding:7px 16px;margin-bottom:16px}
+h1{font:900 clamp(1.7rem,6.5vw,2.3rem)/1.12 'Barlow',system-ui,sans-serif;color:#001c44;margin:0 0 12px}p{line-height:1.6;margin:0 0 20px}
+.btn{display:block;background:#1558d6;color:#fff;font-weight:700;font-size:17px;padding:19px;border-radius:12px;text-decoration:none}.btn:hover{background:#0f49b8}.btn:focus-visible{outline:3px solid #8cc0ff;outline-offset:3px}
+.barra{height:6px;background:#e6edf7;border-radius:9px;overflow:hidden;margin:20px 0 8px}.barra i{display:block;height:100%;width:0;background:#1558d6}
+#aviso{font-size:14px;color:#5a6575;margin:0}.data{margin:24px 0 0;color:rgba(255,255,255,.86)}.data b{color:#fff}
+</style></head>
+<body><main><img class="logo" src="/reuniao-pos-neuro/assets/logo-dourado.webp" alt="Instituto Atleta Campeão">
+<div class="card"><span class="ok">Inscrição confirmada</span><h1>Falta 1 passo: entre no grupo</h1>
+<p>O link da sala será enviado <strong>somente no grupo de WhatsApp</strong> da reunião.</p>
+<a class="btn" id="ir" href="#">Entrar no grupo de WhatsApp</a>
+<div class="barra" aria-hidden="true"><i id="fill"></i></div><p id="aviso" role="status">Abrindo o grupo automaticamente...</p></div>
+<p class="data"><b>Segunda-feira, 28/12, às 20h</b><br>Horário de Brasília · online e ao vivo</p></main>
 <script>
 /* LINK DO GRUPO: preencher antes de publicar. Vazio = a página não redireciona. */
 var GRUPO='';
-if(GRUPO){document.getElementById('ir').href=GRUPO;setTimeout(function(){location.href=GRUPO},3000)}
-else document.getElementById('aviso').textContent='RASCUNHO: falta o link do grupo.';
+(function(){var a=document.getElementById('aviso'),f=document.getElementById('fill');
+if(!GRUPO){a.textContent='RASCUNHO: falta o link do grupo.';return}
+document.getElementById('ir').href=GRUPO;var t0=Date.now(),t=setInterval(function(){var k=Math.min((Date.now()-t0)/5000,1);f.style.width=k*100+'%';if(k===1){clearInterval(t);a.textContent='Se o grupo não abriu, toque no botão acima.';location.href=GRUPO}},50)})();
 </script></body></html>
