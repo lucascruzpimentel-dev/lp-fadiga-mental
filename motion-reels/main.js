@@ -4,7 +4,7 @@ import {TXT,COR} from './config.js';
 const W=1080,H=1920,FPS=30;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
-const E={out:x=>1-Math.pow(1-x,4),expo:x=>x>=1?1:1-Math.pow(2,-10*x),in:x=>x*x*x,io:x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,back:x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const E={out:x=>1-Math.pow(1-x,4),expo:x=>x>=1?1:1-Math.pow(2,-10*x),in:x=>x*x*x,io:x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,back:x=>Math.max(0,1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2))};
 const cv=document.getElementById('c');cv.width=W;cv.height=H;const g=cv.getContext('2d');
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const [bl,bg]=mk(W/4,H/4),[tmp,tg]=mk(W,H);
