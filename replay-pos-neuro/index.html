@@ -42,33 +42,41 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
 <style>
-:root{--deep:#001c44;--blue:#1558d6;--ink:#303030;--line:#e0e6ee;--h:'Barlow',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}[hidden]{display:none!important}
-body{margin:0;font-family:var(--b);color:var(--ink);line-height:1.6;background:#fff}img{max-width:100%;display:block}
-.w{width:min(1040px,100%);margin:auto;padding:0 20px}
-h1,h2,h3{font-family:var(--h);line-height:1.1;margin:0 0 14px;color:var(--deep);letter-spacing:-.01em}h2{font-size:clamp(1.7rem,4.2vw,2.4rem);font-weight:900}p{margin:0 0 14px}
-.conta{position:sticky;top:0;z-index:9;background:#c8202f;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:9px 12px;display:flex;gap:4px 12px;justify-content:center;align-items:center;flex-wrap:wrap}
-.conta b{background:rgba(0,0,0,.26);border-radius:8px;padding:3px 10px;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--blue);color:#fff;border-radius:12px;font:700 17px var(--b);padding:17px 28px;text-decoration:none;min-height:54px;text-align:center}
-.btn:hover{background:#0f49b8}a:focus-visible,summary:focus-visible{outline:3px solid #8cc0ff;outline-offset:3px}
-.hero{background:linear-gradient(rgba(0,28,68,.93),rgba(0,28,68,.98)),url(/reuniao-pos-neuro/assets/hero.webp) center/cover #001c44;color:#fff;padding:26px 0 44px;text-align:center}
-.logo{height:44px;margin:0 auto 20px}.hero h1{color:#fff;font-weight:900;font-size:clamp(1.8rem,5vw,3rem);max-width:820px;margin:0 auto 12px}.hero h1 em{font-style:normal;color:#8cc0ff}
-.hero p{color:rgba(255,255,255,.86);font-size:1.06rem;max-width:640px;margin:0 auto 22px}
-.video{position:relative;aspect-ratio:16/9;background:#000b1c;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5);max-width:920px;margin:0 auto 24px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.espera{position:absolute;inset:0;display:grid;place-items:center;color:#8cc0ff;font-weight:600;padding:20px}
-section{padding:58px 0}.cz{background:#f4f7fb}.sub{font-size:1.06rem;color:#4a5568;max-width:680px}
-.oferta{text-align:center}.oferta .sub{margin-inline:auto}
-.planos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px auto 18px;max-width:820px}.plano{border:1.5px solid var(--line);border-radius:18px;padding:28px 22px;background:#fff}.plano.dest{border-color:var(--blue);box-shadow:0 14px 40px rgba(21,88,214,.14)}
-.plano h3{font-size:1.1rem;font-weight:700;margin-bottom:12px}.plano s{color:#66707e}.valor{font:900 clamp(2.1rem,6vw,2.8rem)/1.1 var(--h);color:var(--deep);margin:4px 0 18px;display:block}.plano .btn{width:100%}
-.fino{font-size:14px;color:#5a6575}
-.inclui{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.inclui li{border-left:3px solid var(--blue);padding-left:14px}.inclui b{display:block;color:var(--deep)}
-.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;align-items:start}.fase{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:22px}.fase h3{font-size:1.25rem;font-weight:800;margin-bottom:4px}.fase p{color:#4a5568;margin-bottom:12px}.fase ul{list-style:none;margin:0;padding:0}.fase li{padding:8px 0;border-top:1px solid #e8edf4;font-weight:500;line-height:1.35}.tag{display:block;color:var(--blue);font-weight:700;font-size:14px}
-.cert{background:var(--deep);color:rgba(255,255,255,.86)}.cert h2{color:#fff}.cert .w{display:grid;grid-template-columns:170px 1fr;gap:40px;align-items:center}.cert img{width:170px;border-radius:18px;background:#fff;padding:14px}.cert p{margin:0}
-blockquote{margin:0;font-size:1.15rem;color:var(--deep);border-left:4px solid var(--blue);padding-left:20px;max-width:760px}blockquote footer{margin-top:10px;font-size:14px;color:#5a6575}
-details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:700;color:var(--deep);font-size:1.05rem}details p{margin:10px 0 0;color:#4a5568}
-.fim{background:var(--deep);color:rgba(255,255,255,.86);text-align:center}.fim h2{color:#fff}.fim .zap{display:block;margin-top:18px;color:#8cc0ff;font-weight:600}
-.pe{background:#00142f;color:rgba(255,255,255,.75);text-align:center;padding:24px 20px;font-size:14px}
-@media(max-width:800px){section{padding:44px 0}.planos,.fases,.inclui,.cert .w{grid-template-columns:1fr}.cert .w{gap:20px}.cert img{width:112px}.hero .btn,.fim .btn{width:100%}.hero .w{padding:0 14px}.inclui{gap:16px}}
+/* 4 tamanhos de letra: --t título, --s subtítulo, 16 texto, 14 legenda (preço é a exceção). Espaços: 8, 16, 24, 32, 48, 64. */
+:root{--deep:#001c44;--blue:#1558d6;--ink:#303030;--line:#e0e6ee;--t:clamp(1.75rem,3.4vw,2.5rem);--s:1.25rem;--h:'Barlow',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}[hidden]{display:none!important}
+body{margin:0;font:400 1rem/1.6 var(--b);color:var(--ink);background:#fff}img{max-width:100%;display:block}
+.w{width:min(1040px,100%);margin:auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);line-height:1.1;margin:0 0 16px;color:var(--deep);letter-spacing:-.01em}h1,h2{font-size:var(--t);font-weight:900}h3{font-size:var(--s);font-weight:800}p{margin:0 0 16px}
+.conta{position:sticky;top:0;z-index:9;background:#c8202f;color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:24px;padding:8px 16px;display:flex;gap:0 8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.conta b{background:rgba(0,0,0,.26);border-radius:8px;padding:0 8px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--blue);color:#fff;border-radius:12px;font:700 1rem/24px var(--b);padding:16px 32px;text-decoration:none;text-align:center}
+.hero .btn{position:relative;z-index:1}.btn:hover{background:#0f49b8}.btn.claro{background:#fff;color:#0f49b8}.btn.claro:hover{background:#dce9ff}a:focus-visible,summary:focus-visible{outline:3px solid #8cc0ff;outline-offset:3px}
+.hero{background:linear-gradient(rgba(0,28,68,.78),rgba(0,28,68,.94)),url(/reuniao-pos-neuro/assets/hero.webp) center/cover #001c44;color:#fff;padding:16px 0 48px;text-align:center}
+.logo{height:40px;margin:0 auto 16px}.hero h1{color:#fff;max-width:860px;margin:0 auto 8px;text-wrap:balance}.hero h1 em{font-style:normal;color:#8cc0ff}
+.hero p{color:rgba(255,255,255,.9);margin:0 auto 16px}
+.video{position:relative;aspect-ratio:16/9;width:100%;max-width:clamp(560px,calc((100vh - 280px)*1.777),920px);background:#000b1c;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);margin:0 auto 24px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.espera{position:absolute;inset:0;display:grid;place-items:center;color:#8cc0ff;font-weight:600;padding:16px}
+section{padding:64px 0}.cz{background:#f4f7fb}
+.oferta{text-align:center}
+.planos{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin:32px auto 16px;max-width:840px;align-items:center}.plano{position:relative;border:1px solid var(--line);border-radius:16px;padding:32px 24px;background:#fff}
+.plano h3{margin-bottom:8px}.plano s{color:#66707e}.valor{font:900 2.5rem/1.1 var(--h);color:var(--deep);margin:8px 0 24px;display:block}.plano .btn{width:100%}
+.plano.dest{background:var(--deep);border-color:var(--deep);color:rgba(255,255,255,.9);padding:48px 32px 32px;box-shadow:0 16px 48px rgba(0,28,68,.24)}.dest h3,.dest .valor{color:#fff}.dest .valor{font-size:clamp(2.75rem,6vw,3.5rem)}.dest s{color:#b9c9e0}
+.selo{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#8cc0ff;color:var(--deep);font-weight:700;font-size:14px;line-height:32px;padding:0 16px;border-radius:99px;white-space:nowrap}
+.plano.fora .btn{background:#fff;color:#0f49b8;box-shadow:inset 0 0 0 2px #1558d6}.plano.fora .btn:hover{background:#eaf2ff}
+.fino{font-size:14px;color:#5a6575;margin:0}
+.bento{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.bento li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.bento h3{margin-bottom:8px}.bento p{margin:0}
+.b2{grid-column:span 2}.bento .mec{grid-column:span 2;grid-row:span 2;background:var(--deep);border:0;color:rgba(255,255,255,.9);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}.mec h3{color:#fff;font-size:var(--t)}.mec img{width:96px;border-radius:16px;background:#fff;padding:8px}
+.bento .horas b{display:block;font:900 var(--t)/1.1 var(--h);color:var(--blue);margin-bottom:8px}
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;align-items:start}.fase{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:24px}.fase h3{margin-bottom:8px}.fase p{color:#4a5568}.fase ul{list-style:none;margin:0;padding:0}.fase li{padding:8px 0;border-top:1px solid #e8edf4;font-weight:500;line-height:1.5}.tag{display:block;color:var(--blue);font-weight:700;font-size:14px}
+.cita{padding-top:0}blockquote{margin:0;font-size:var(--s);color:var(--deep);border-left:4px solid var(--blue);padding-left:24px}blockquote footer{margin-top:8px;font-size:14px;color:#5a6575}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:700;color:var(--deep)}details p{margin:8px 0 0;color:#4a5568}
+.fim{background:var(--deep);color:rgba(255,255,255,.9);text-align:center}.fim h2{color:#fff;margin-bottom:24px}.fim .zap{display:block;margin-top:24px;color:#8cc0ff;font-weight:600}
+.pe{background:#00142f;color:rgba(255,255,255,.75);text-align:center;padding:24px;font-size:14px}
+.barra{display:none}
+@media(max-width:800px){.w{padding:0 16px}section{padding:48px 0}.planos,.fases{grid-template-columns:1fr}.planos{gap:16px;margin-top:40px}.bento{grid-template-columns:1fr 1fr}.bento li{padding:16px}.bento .mec{padding:24px}.hero{padding-bottom:32px}.hero .btn,.fim .btn{width:100%}.video{max-width:none}
+.barra{display:flex;position:fixed;z-index:8;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,28,68,.14);padding:8px 16px calc(8px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}.barra.on{transform:none;visibility:visible}.barra strong{font:900 var(--s)/1.1 var(--h);color:var(--deep);display:block}.barra span{font-size:14px;line-height:1.3}.barra .btn{padding:12px 24px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.barra{transition:none}}
 </style>
 </head>
 <body>
@@ -78,16 +86,18 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <h1 id="titulo">Replay: conheça a Pós em <em>Neurociência e Treinamento Mental</em> no Esporte</h1>
 <p id="chamada">A gravação da reunião de 28/12. Disponível só até 31/12, às 23h59.</p>
 <div class="video" id="video"><div class="espera">O vídeo entra aqui</div></div>
-<a class="btn" href="#oferta" data-ativo>Ver a condição especial</a></div></div>
+<a class="btn claro" href="#oferta" data-ativo>Ver a condição especial</a></div></div>
 
-<section class="oferta" id="oferta" data-ativo><div class="w"><h2>Condição especial até 31/12</h2><p class="sub">Depois das 23h59 de 31/12, a Pós volta para 18x de R$ 450 ou R$ 7.000 à vista.</p>
-<div class="planos"><div class="plano dest"><h3>Mensal</h3>de <s>18x de R$ 450</s> por<span class="valor">18x de R$ 197</span><a class="btn" data-ck="18x" href="https://chk.eduzz.com/69K125ZEWO">Quero em 18x de R$ 197</a></div>
-<div class="plano"><h3>À vista</h3>de <s>R$ 7.000</s> por<span class="valor">R$ 2.500</span><a class="btn" data-ck="avista" href="https://chk.eduzz.com/qqditx7x">Quero à vista</a></div></div>
+<section class="oferta" id="oferta" data-ativo><div class="w"><h2>Condição especial até 31/12</h2><p>Depois das 23h59 de 31/12, a Pós volta para 18x de R$ 450 ou R$ 7.000 à vista.</p>
+<div class="planos"><div class="plano dest"><span class="selo">Mais escolhido</span><h3>Mensal</h3>de <s>18x de R$ 450</s> por<span class="valor">18x de R$ 197</span><a class="btn claro" data-ck="18x" href="https://chk.eduzz.com/69K125ZEWO">Quero em 18x de R$ 197</a></div>
+<div class="plano fora"><h3>À vista</h3>de <s>R$ 7.000</s> por<span class="valor">R$ 2.500</span><a class="btn" data-ck="avista" href="https://chk.eduzz.com/qqditx7x">Quero à vista</a></div></div>
 <p class="fino">Para quem tem graduação concluída em qualquer área.</p></div></section>
 
-<section class="cz"><div class="w"><h2>O que você recebe</h2><ul class="inclui">
-<li><b>12 meses, 360 horas</b>Um sábado por mês, online e ao vivo</li><li><b>Aulas gravadas</b>Acesso às gravações por 24 meses</li><li><b>Módulo 1 na matrícula</b>Você começa a estudar assim que o pagamento é confirmado</li>
-<li><b>Tutoria no WhatsApp</b>Acompanhamento durante o curso</li><li><b>Mentoria mensal</b>Encontros ao vivo no Zoom</li><li><b>Certificado</b>Reconhecido pelo MEC</li></ul></div></section>
+<section class="cz"><div class="w"><h2>O que você recebe</h2><ul class="bento">
+<li class="mec"><img src="/reuniao-pos-neuro/assets/mec.webp" alt="Ministério da Educação (MEC)"><div><h3>Certificado reconhecido pelo MEC</h3><p>Especialização lato sensu, emitida pela Unypublica, em parceria com o Instituto Atleta Campeão.</p></div></li>
+<li class="b2 horas"><b>360 horas em 12 meses</b><p>Um sábado por mês, online e ao vivo.</p></li>
+<li><h3>Aulas gravadas</h3><p>Acesso por 24 meses.</p></li><li><h3>Módulo 1 já</h3><p>Liberado quando o pagamento é confirmado.</p></li>
+<li class="b2"><h3>Tutoria no WhatsApp</h3><p>Acompanhamento durante o curso.</p></li><li class="b2"><h3>Mentoria mensal</h3><p>Encontros ao vivo no Zoom.</p></li></ul></div></section>
 
 <section><div class="w"><h2>13 módulos em 3 fases</h2><div class="fases">
 <div class="fase"><span class="tag">Fase 1</span><h3>Repertório científico</h3><p>Entender o cérebro do atleta</p><ul><li>Neurofisiologia do cérebro</li><li>Circuitos neurais no cérebro do atleta</li><li>Neurociência do sono</li><li>Neurociência da respiração</li><li>Neurociência da motivação</li><li>Fadiga mental e performance</li></ul></div>
@@ -95,9 +105,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <div class="fase"><span class="tag">Fase 3</span><h3>Posicionamento e autoridade</h3><p>Ser procurado por atletas e clubes</p><ul><li>Como oferecer serviços de neurociência para clubes e equipes: diagnóstico, proposta, preço e resultado</li></ul></div>
 </div></div></section>
 
-<section class="cert"><div class="w"><img src="/reuniao-pos-neuro/assets/mec.webp" alt="Ministério da Educação (MEC)"><div><h2>Certificado reconhecido pelo MEC</h2><p>Especialização lato sensu de 360 horas, emitida pela Unypublica, em parceria com o Instituto Atleta Campeão.</p></div></div></section>
-
-<section><div class="w"><blockquote>“Essa formação realmente transforma nosso mindset. Oportunidade única de ajudar outras pessoas e ter um retorno financeiro por isso.”<footer>Mensagem no grupo de alunos da Pós. Atua no meio militar.</footer></blockquote></div></section>
+<section class="cita"><div class="w"><blockquote>“Essa formação realmente transforma nosso mindset. Oportunidade única de ajudar outras pessoas e ter um retorno financeiro por isso.”<footer>Mensagem no grupo de alunos da Pós. Atua no meio militar.</footer></blockquote></div></section>
 
 <section class="cz"><div class="w"><h2>Dúvidas rápidas</h2>
 <details><summary>Preciso ser da Educação Física ou da Psicologia?</summary><p>Não. Basta ter graduação concluída em qualquer área, inclusive curso superior de tecnologia.</p></details>
@@ -105,8 +113,9 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <details><summary>O certificado é reconhecido pelo MEC?</summary><p>Sim. Ele é emitido pela Unypublica e tem validade nacional.</p></details>
 <details><summary>Existe prova?</summary><p>Sim, de múltipla escolha, com nota mínima 6. Se não atingir a média, você pode refazer sem custo.</p></details></div></section>
 
-<section class="fim"><div class="w"><h2 id="fimt">A condição termina em 31/12, às 23h59</h2><a class="btn" href="#oferta" data-ativo>Quero garantir minha vaga</a><a class="btn" href="/pos-graduacao-neurociencia-no-esporte/" data-fim hidden>Conhecer a Pós</a><a class="zap" href="https://wa.me/551140403112?text=Assisti%20ao%20replay%20da%20P%C3%B3s%20e%20tenho%20uma%20d%C3%BAvida">Tirar uma dúvida no WhatsApp</a></div></section>
+<section class="fim"><div class="w"><h2 id="fimt">A condição termina em 31/12, às 23h59</h2><a class="btn claro" href="#oferta" data-ativo>Quero garantir minha vaga</a><a class="btn claro" href="/pos-graduacao-neurociencia-no-esporte/" data-fim hidden>Conhecer a Pós</a><a class="zap" href="https://wa.me/551140403112?text=Assisti%20ao%20replay%20da%20P%C3%B3s%20e%20tenho%20uma%20d%C3%BAvida">Tirar uma dúvida no WhatsApp</a></div></section>
 </main>
+<div class="barra" id="barra" data-ativo><div><strong>18x de R$ 197</strong><span>até 31/12, às 23h59</span></div><a class="btn" data-ck="18x" href="https://chk.eduzz.com/69K125ZEWO">Garantir vaga</a></div>
 <footer class="pe">Instituto Atleta Campeão · Certificado emitido pela Unypublica, reconhecido pelo MEC.</footer>
 <script>
 /* LINK DO VIMEO: cole aqui o endereço completo do vídeo. */
@@ -121,6 +130,7 @@ var m=VIMEO.match(/vimeo\.com\/(?:video\/|manage\/videos\/)?(\d+)(?:\/([0-9a-f]+
 if(m&&Date.now()<=FIM){var h=m[2]||m[3],f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+m[1]+'?dnt=1&title=0&byline=0&portrait=0'+(h?'&h='+h:'');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Replay da reunião da Pós';v.textContent='';v.appendChild(f)}
 document.querySelectorAll('[data-ck]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('utm_source',q.get('utm_source')||'replay');u.searchParams.set('utm_medium',q.get('utm_medium')||'pagina');u.searchParams.set('utm_campaign',q.get('utm_campaign')||'replay-pos-neuro');['utm_content','utm_term'].forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k))});a.href=u;
 a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','ReplayCliqueCheckout',{plano:a.dataset.ck})})});
+var vis={},ba=$('barra');if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.className]=e.isIntersecting});ba.classList.toggle('on',!Object.keys(vis).some(function(k){return vis[k]}))},{rootMargin:'-72px 0px 0px'});['.hero','.oferta','.fim','.pe'].forEach(function(k){ob.observe(document.querySelector(k))})}
 t();
 })();
 </script>
