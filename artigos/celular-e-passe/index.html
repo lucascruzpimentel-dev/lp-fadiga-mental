@@ -41,14 +41,25 @@
     .previa{position:relative;max-height:112px;overflow:hidden}
     .previa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.2),#fff 92%)}
     .trava{background:var(--cream);border-top:4px solid var(--gold);border-radius:8px;padding:32px;margin:0 0 64px}
+    #fim{margin:48px 0 0}
     .trava h2{margin:0 0 8px}
-    .trava form{display:grid;gap:16px;margin-top:24px}
+    .trava form{margin:0}
+    .passo{display:grid;gap:16px}.passo p{margin:0}
     .trava label{display:block;font-weight:600;font-size:var(--t4);color:var(--navy)}
     .trava input{display:block;width:100%;height:56px;margin-top:8px;padding:0 16px;border:1px solid #7b8fa3;border-radius:8px;background:#fff;color:var(--navy);font:400 var(--t3) var(--sans)}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 32px;border:0;border-radius:999px;background:var(--gold);color:var(--navy-dark);font:700 var(--t3) var(--sans);text-decoration:none;cursor:pointer}
     .btn:hover{background:#e3b36c}
     .btn[disabled]{opacity:.6;cursor:wait}
     .miudo{font-size:var(--t4);line-height:1.5;margin:0;color:#4b6177}
+    .progresso{display:flex;gap:8px;margin:0 0 24px}
+    .progresso i{flex:1;height:4px;border-radius:4px;background:rgba(0,51,102,.18)}
+    .progresso i.ok{background:var(--gold-dark)}
+    .opcoes{display:grid;gap:8px;margin-top:16px}
+    .opcoes button{min-height:56px;padding:8px 16px;border:1px solid #7b8fa3;border-radius:8px;background:#fff;color:var(--navy);font:600 var(--t3)/1.35 var(--sans);text-align:left;cursor:pointer}
+    .opcoes button:hover{border-color:var(--navy);background:#eef3f8}
+    .opcoes button[disabled]{opacity:.6;cursor:wait}
+    .voltar{margin-top:16px;padding:12px 0;border:0;background:none;color:var(--navy);font:600 var(--t4) var(--sans);text-decoration:underline;cursor:pointer}
+    #perguntas:focus,#resto:focus{outline:none}
     .erro{font-size:var(--t4);font-weight:600;color:#a32018;margin:0}
     .isca{position:absolute;left:-9999px}
     /* oferta */
@@ -85,15 +96,19 @@
   <div id="trava">
     <div class="previa" aria-hidden="true"><p>Repare no que foi avaliado: a escolha. Para quem tocar, em que momento, se vale segurar a bola. É a parte do jogo que o treinador vê da beira do campo e quase nunca consegue explicar.</p></div>
     <section class="trava" aria-labelledby="t-trava">
-      <h2 id="t-trava">Continue lendo de graça</h2>
-      <p>Falta a melhor parte: por que o atleta salta igual e escolhe pior, e como testar isso com o seu time.</p>
-      <form id="cadastro" method="post" action="https://joodilyvrrnkerxiujoc.supabase.co/functions/v1/captura/artigo-celular-passe">
-        <label>Seu nome<input name="nome" type="text" autocomplete="name" maxlength="200" required></label>
-        <label>Seu e-mail<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-        <div class="isca" aria-hidden="true"><label>Site<input name="_site" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="erro" id="erro" role="alert" hidden></p>
-        <button class="btn" type="submit">Ler o texto completo</button>
-        <p class="miudo">Ao se cadastrar, você aceita receber por e-mail novos textos e convites do Instituto Atleta Campeão. Veja a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
+      <form id="cadastro" novalidate>
+        <div class="passo" data-passo="0">
+          <h2 id="t-trava">Continue lendo de graça</h2>
+          <p>Falta a melhor parte: por que o atleta salta igual e escolhe pior, e como testar isso com o seu time.</p>
+          <label>Seu nome<input id="nome" name="nome" type="text" autocomplete="name" maxlength="200"></label>
+          <label>Seu e-mail<input id="email" name="email" type="email" autocomplete="email" maxlength="200"></label>
+          <label>WhatsApp com DDD<input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(11) 99999-9999"></label>
+          <div class="isca" aria-hidden="true"><label>Site<input name="_site" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <p class="erro" id="erro" role="alert" hidden></p>
+          <button class="btn" type="submit">Continuar</button>
+          <p class="miudo">Depois são 4 perguntas de um toque. Ao continuar, você aceita receber contato do Instituto Atleta Campeão por e-mail e WhatsApp. Veja a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
+        </div>
+        <div id="perguntas" tabindex="-1" hidden></div>
       </form>
     </section>
   </div>
@@ -111,13 +126,20 @@
     <p>Em 2025, outro estudo com 14 atletas jovens de vôlei foi na mesma direção. Três semanas de redes sociais antes do treino reduziram a eficiência do ataque. O salto continuou igual.</p>
     <p>Para quem treina atleta, isso muda a conversa. O teste físico pode vir perfeito e o problema continuar ali, porque ninguém mediu a decisão.</p>
 
-    <aside class="oferta" aria-labelledby="t-oferta">
+    <aside class="oferta" id="oferta-pos" aria-labelledby="t-oferta">
       <h2 id="t-oferta">Neurociência no esporte, a nossa pós-graduação</h2>
       <p>Se você chegou até aqui, provavelmente já viu isso acontecer com um atleta seu. A nossa pós é para quem quer entender o porquê e saber o que fazer na segunda-feira.</p>
       <p>Passa 2027 com a gente. Um sábado por mês, ao vivo, com professores convidados. Um deles é o Prof. Dr. Leonardo Fortes, que assina os estudos que você acabou de ler. Tem um módulo inteiro sobre fadiga mental, outro sobre tempo de telas e outro sobre como medir foco e decisão na prática. São 13 módulos em 12 meses, 360 horas, e as aulas ficam gravadas.</p>
       <p>O certificado é reconhecido pelo MEC, emitido pela Unypublica. É preciso ter graduação concluída, em qualquer área.</p>
-      <p class="preco">18x de R$ 450 ou R$ 7.000 à vista</p>
+      <p class="preco" id="preco">18x de R$ 450 ou R$ 7.000 à vista</p>
       <p><a class="btn" id="ir-pos" href="/pos-graduacao-neurociencia-no-esporte/">Quero conhecer a pós</a></p>
+    </aside>
+
+    <aside class="oferta" id="oferta-academia" aria-labelledby="t-academia" hidden>
+      <h2 id="t-academia">Academia do Atleta Campeão</h2>
+      <p>O corpo tem treino todo dia. A atenção, a calma depois do erro e a decisão na hora do jogo também podem ter.</p>
+      <p>A Academia é o nosso curso online de treinamento mental para o atleta: aulas para assistir no seu ritmo, com acesso imediato.</p>
+      <p><a class="btn" id="ir-academia" href="/academia-do-atleta-campeao/">Conhecer a Academia</a></p>
     </aside>
 
     <h2>O que a ciência ainda não sabe</h2>
@@ -139,6 +161,12 @@
     <p>Falta uma hora para o jogo. Os vinte polegares continuam subindo e descendo.</p>
     <p>O treinador que conhece esses estudos entra na mesma sala e vê outra coisa. Vê atenção sendo gasta antes da hora, e sabe que ela faz falta no passe dos 40 do segundo tempo. Ele não precisa gritar. Precisa ter combinado antes.</p>
 
+    <section class="trava" id="fim" aria-labelledby="t-fim">
+      <h2 id="t-fim">Quer conversar sobre isso?</h2>
+      <p id="fim-texto">Conte para a nossa equipe com quem você trabalha e tire suas dúvidas sobre a pós.</p>
+      <p style="margin:0"><a class="btn" id="fim-whats" href="https://wa.me/551140403112" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+    </section>
+
     <section class="fontes">
       <h2>Fontes</h2>
       <ul>
@@ -153,16 +181,25 @@
 </main>
 <footer><p>Instituto Atleta Campeão · <a href="/politica-de-privacidade/">Política de privacidade</a></p></footer>
 <script>
-/* Cadastro para ler o resto. No domínio oficial grava no CRM do ead (função "captura",
-   formulário artigo-celular-passe). Em qualquer outro endereço é teste: nada é enviado e o pixel não carrega. */
+/* Cadastro + 4 perguntas para ler o resto. No domínio oficial grava no CRM do ead (função "captura",
+   formulário artigo-celular-passe). Em qualquer outro endereço é teste: nada é enviado e o pixel não carrega.
+   As respostas vão no campo "pagina" (?p=1&g=2&n=1&q=3): o número é a posição da opção abaixo e o gatilho
+   trg_artigo_celular_passe do CRM traduz. Mudou a ordem das opções aqui, mude lá também. */
 (function () {
   var OFICIAL = /^(www\.)?atletacampeaotreinamentos\.com$/.test(location.hostname);
+  var DESTINO = 'https://joodilyvrrnkerxiujoc.supabase.co/functions/v1/captura/artigo-celular-passe';
   var CHAVE = 'ac-artigo-liberado';
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
-  var form = document.getElementById('cadastro'), erro = document.getElementById('erro');
-  var botao = form.querySelector('button'), rotulo = botao.textContent;
-  var trava = document.getElementById('trava'), resto = document.getElementById('resto');
-  var q = new URLSearchParams(location.search);
+  var PERGUNTAS = [
+    { k: 'p', t: 'Qual destas é mais você?', o: ['Treinador(a) ou técnico(a)', 'Profissional de Educação Física', 'Psicólogo(a)', 'Outro profissional da saúde ou do esporte', 'Atleta', 'Pai ou mãe de atleta'] },
+    { k: 'g', t: 'Você já tem graduação concluída?', o: ['Sim, em Educação Física', 'Sim, em Psicologia', 'Sim, em outra área', 'Estou cursando', 'Não tenho'] },
+    { k: 'n', t: 'Com quem você trabalha hoje?', o: ['Base e iniciação', 'Atletas que competem', 'Alto rendimento', 'Ainda não trabalho com atletas'] },
+    { k: 'q', t: 'Pensa em fazer uma pós em neurociência no esporte?', o: ['Sim, quero começar agora', 'Sim, nos próximos 6 meses', 'Estou só pesquisando', 'Não penso nisso'] }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('cadastro'), erro = $('erro'), passo0 = form.querySelector('.passo'), caixa = $('perguntas');
+  var trava = $('trava'), resto = $('resto'), q = new URLSearchParams(location.search);
+  var dados = null, resp = {}, fim = false;
 
   if (OFICIAL) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -170,46 +207,109 @@
     fbq('track', 'PageView');
   }
 
-  // Leva a origem do anúncio até a página da pós.
-  var pos = document.getElementById('ir-pos'), p = new URLSearchParams();
-  UTM.forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
-  if (!p.get('utm_source')) { p.set('utm_source', 'artigo'); p.set('utm_campaign', 'celular-e-passe'); }
-  pos.href += '?' + p;
+  // Preço: a condição de 2026 termina em 31/12, 23h59 de Brasília.
+  if (Date.now() < Date.parse('2027-01-01T00:00:00-03:00')) {
+    $('preco').innerHTML = '18x de R$ 197 ou R$ 2.500 à vista, até hoje, 23h59.<br>A partir de amanhã: 18x de R$ 450 ou R$ 7.000.';
+  }
 
+  // Leva a origem do anúncio até a página da oferta.
+  var origem = new URLSearchParams();
+  UTM.forEach(function (k) { if (q.get(k)) origem.set(k, q.get(k)); });
+  if (!origem.get('utm_source')) { origem.set('utm_source', 'artigo'); origem.set('utm_campaign', 'celular-e-passe'); }
+  $('ir-pos').href += '?' + origem;
+  $('ir-academia').href += '?' + origem;
+
+  // Pós para quem já se formou; Academia para atleta e pais, e para quem ainda não se formou.
+  function preparar(r) {
+    var pos = !r.g || (r.g <= 3 && !(r.p >= 5));
+    $('oferta-pos').hidden = !pos;
+    $('oferta-academia').hidden = pos;
+    if (!pos) $('fim-texto').textContent = 'Conte para a nossa equipe o que você vive no esporte e tire suas dúvidas.';
+    $('fim-whats').href = 'https://wa.me/551140403112?text=' + encodeURIComponent(pos
+      ? 'Oi! Li o artigo do celular e do passe e quero saber mais sobre a pós em neurociência.'
+      : 'Oi! Li o artigo do celular e do passe e quero saber como vocês podem me ajudar.');
+  }
   function liberar(focar) {
-    trava.hidden = true;
-    resto.hidden = false;
-    if (focar) resto.focus({ preventScroll: true });
+    trava.hidden = true; resto.hidden = false;
+    if (focar) { resto.focus({ preventScroll: true }); window.scrollTo(0, resto.getBoundingClientRect().top + window.pageYOffset - 24); }
   }
-  function falhar(msg) {
-    erro.textContent = msg; erro.hidden = false;
-    botao.disabled = false; botao.textContent = rotulo;
+  function corpo() {
+    var d = {}; for (var k in dados) d[k] = dados[k];
+    var r = new URLSearchParams(resp).toString();
+    d.pagina = location.origin + location.pathname + (r ? '?' + r : '');
+    return d;
   }
+  function falhar(msg) { erro.textContent = msg; erro.hidden = false; }
+
   function concluir() {
-    try { localStorage.setItem(CHAVE, '1'); } catch (e) {}
+    fim = true;
+    try { localStorage.setItem(CHAVE, JSON.stringify(resp)); } catch (e) {}
     if (window.fbq) fbq('track', 'Lead', { content_name: 'Artigo celular e passe' });
+    preparar(resp);
     liberar(true);
   }
+  function enviar() {
+    if (!OFICIAL) return concluir();
+    fim = true; // já está enviando: a saída da página não manda de novo
+    fetch(DESTINO, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo()), keepalive: true })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) { r.ok ? concluir() : voltarAoInicio(r.j.erro); })
+      .catch(function () { voltarAoInicio(); });
+  }
+  function voltarAoInicio(msg) {
+    fim = false; caixa.hidden = true; passo0.hidden = false;
+    falhar(msg || 'Não foi possível abrir agora. Confira a internet e tente de novo.');
+  }
 
-  try { if (localStorage.getItem(CHAVE)) liberar(false); } catch (e) {}
+  function mostrar(i) {
+    var p = PERGUNTAS[i];
+    caixa.textContent = '';
+    var barra = document.createElement('div'); barra.className = 'progresso';
+    barra.setAttribute('role', 'img'); barra.setAttribute('aria-label', 'Pergunta ' + (i + 1) + ' de ' + PERGUNTAS.length);
+    PERGUNTAS.forEach(function (_, n) { var t = document.createElement('i'); if (n <= i) t.className = 'ok'; barra.appendChild(t); });
+    var h = document.createElement('h2'); h.textContent = p.t;
+    var l = document.createElement('div'); l.className = 'opcoes';
+    p.o.forEach(function (txt, n) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+      b.addEventListener('click', function () {
+        resp[p.k] = n + 1;
+        l.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+        i + 1 < PERGUNTAS.length ? mostrar(i + 1) : enviar();
+      });
+      l.appendChild(b);
+    });
+    var v = document.createElement('button'); v.type = 'button'; v.className = 'voltar'; v.textContent = 'Voltar';
+    v.addEventListener('click', function () {
+      if (i) return mostrar(i - 1);
+      caixa.hidden = true; passo0.hidden = false;
+    });
+    caixa.append(barra, h, l, v);
+    passo0.hidden = true; caixa.hidden = false; caixa.focus({ preventScroll: true });
+    var topo = caixa.getBoundingClientRect().top;
+    if (topo < 0 || topo > innerHeight / 2) window.scrollTo(0, topo + window.pageYOffset - 96);
+  }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    if (botao.disabled) return;
     erro.hidden = true;
-    var dados = {};
-    new FormData(form).forEach(function (v, k) { dados[k] = String(v).trim(); });
-    if (!dados.nome) return falhar('Escreva o seu nome.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(dados.email)) return falhar('Confira o seu e-mail.');
-    if (!OFICIAL) return concluir();
-    UTM.forEach(function (k) { if (q.get(k)) dados[k] = q.get(k); });
-    dados.pagina = location.origin + location.pathname;
-    botao.disabled = true; botao.textContent = 'Abrindo...';
-    fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dados) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (r) { r.ok ? concluir() : falhar(r.j.erro || 'Não foi possível abrir agora. Tente de novo em instantes.'); })
-      .catch(function () { falhar('Não foi possível abrir agora. Confira a internet e tente de novo.'); });
+    var d = {};
+    new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+    if (!d.nome) return falhar('Escreva o seu nome.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) return falhar('Confira o seu e-mail.');
+    var n = d.whatsapp.replace(/\D/g, '');
+    if (n.length < 10 || n.length > 15) return falhar('Confira o WhatsApp: digite o número com DDD.');
+    UTM.forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
+    dados = d; mostrar(0);
   });
+
+  // Deu os dados e saiu no meio das perguntas: guarda o contato mesmo assim.
+  window.addEventListener('pagehide', function () {
+    if (!OFICIAL || !dados || fim || !navigator.sendBeacon) return;
+    fim = true;
+    navigator.sendBeacon(DESTINO, new URLSearchParams(corpo()));
+  });
+
+  try { var g = localStorage.getItem(CHAVE); if (g) { preparar(JSON.parse(g) || {}); liberar(false); } } catch (e) {}
 })();
 </script>
 </body>
