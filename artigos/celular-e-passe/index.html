@@ -49,6 +49,9 @@
     .trava input{display:block;width:100%;height:56px;margin-top:8px;padding:0 16px;border:1px solid #7b8fa3;border-radius:8px;background:#fff;color:var(--navy);font:400 var(--t3) var(--sans)}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 32px;border:0;border-radius:999px;background:var(--gold);color:var(--navy-dark);font:700 var(--t3) var(--sans);text-decoration:none;cursor:pointer}
     .btn:hover{background:#e3b36c}
+    .btn.claro{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+    .btn.claro:hover{background:#eef3f8}
+    .acoes{display:flex;flex-wrap:wrap;gap:16px;margin:0}
     .btn[disabled]{opacity:.6;cursor:wait}
     .miudo{font-size:var(--t4);line-height:1.5;margin:0;color:#4b6177}
     .progresso{display:flex;gap:8px;margin:0 0 24px}
@@ -73,7 +76,7 @@
     footer{background:var(--navy-dark);color:#c9d5e1;font-size:var(--t4);padding:32px 0;margin-top:64px;text-align:center}
     footer a{color:#fff}
     footer p{margin:0}
-    @media(max-width:560px){.trava,.oferta{padding:24px}.oferta .btn{width:100%}}
+    @media(max-width:560px){.trava,.oferta{padding:24px}.oferta .btn,.acoes .btn{width:100%}}
   </style>
 </head>
 <body>
@@ -128,18 +131,13 @@
 
     <aside class="oferta" id="oferta-pos" aria-labelledby="t-oferta">
       <h2 id="t-oferta">Neurociência no esporte, a nossa pós-graduação</h2>
-      <p>Se você chegou até aqui, provavelmente já viu isso acontecer com um atleta seu. A nossa pós é para quem quer entender o porquê e saber o que fazer na segunda-feira.</p>
-      <p>Passa 2027 com a gente. Um sábado por mês, ao vivo, com professores convidados. Um deles é o Prof. Dr. Leonardo Fortes, que assina os estudos que você acabou de ler. Tem um módulo inteiro sobre fadiga mental, outro sobre tempo de telas e outro sobre como medir foco e decisão na prática. São 13 módulos em 12 meses, 360 horas, e as aulas ficam gravadas.</p>
+      <p>Volte àquele vestiário. Agora imagine que você sabe ler o que está acontecendo ali: quem já gastou a atenção, o que isso pode custar no jogo e o que dá para ajustar antes do apito. E, quando perguntarem por que o atleta decidiu mal, você tem o que responder e como medir.</p>
+      <p>É isso que a gente estuda na pós. Passa 2027 com a gente: um sábado por mês, ao vivo, com professores convidados. Um deles é o Prof. Dr. Leonardo Fortes, que assina os estudos que você acabou de ler.</p>
+      <p>Você começa pelo sono, pela motivação e pela fadiga mental. Depois leva isso para o treino: atenção, antecipação, decisão, tempo de telas. E termina aprendendo a oferecer esse trabalho a um clube, e a cobrar por ele.</p>
+      <p>São 13 módulos em 12 meses, 360 horas. As aulas ficam gravadas, a tutoria é no WhatsApp e a mentoria, todo mês, no Zoom.</p>
       <p>O certificado é reconhecido pelo MEC, emitido pela Unypublica. É preciso ter graduação concluída, em qualquer área.</p>
       <p class="preco" id="preco">18x de R$ 450 ou R$ 7.000 à vista</p>
-      <p><a class="btn" id="ir-pos" href="/pos-graduacao-neurociencia-no-esporte/">Quero conhecer a pós</a></p>
-    </aside>
-
-    <aside class="oferta" id="oferta-academia" aria-labelledby="t-academia" hidden>
-      <h2 id="t-academia">Academia do Atleta Campeão</h2>
-      <p>O corpo tem treino todo dia. A atenção, a calma depois do erro e a decisão na hora do jogo também podem ter.</p>
-      <p>A Academia é o nosso curso online de treinamento mental para o atleta: aulas para assistir no seu ritmo, com acesso imediato.</p>
-      <p><a class="btn" id="ir-academia" href="/academia-do-atleta-campeao/">Conhecer a Academia</a></p>
+      <p><a class="btn ir-pos" href="/pos-graduacao-neurociencia-no-esporte/">Quero conhecer a pós</a></p>
     </aside>
 
     <h2>O que a ciência ainda não sabe</h2>
@@ -162,9 +160,10 @@
     <p>O treinador que conhece esses estudos entra na mesma sala e vê outra coisa. Vê atenção sendo gasta antes da hora, e sabe que ela faz falta no passe dos 40 do segundo tempo. Ele não precisa gritar. Precisa ter combinado antes.</p>
 
     <section class="trava" id="fim" aria-labelledby="t-fim">
-      <h2 id="t-fim">Quer conversar sobre isso?</h2>
-      <p id="fim-texto">Conte para a nossa equipe com quem você trabalha e tire suas dúvidas sobre a pós.</p>
-      <p style="margin:0"><a class="btn" id="fim-whats" href="https://wa.me/551140403112" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+      <h2 id="t-fim">Quer estudar isso com a gente em 2027?</h2>
+      <p>Na pós em neurociência no esporte, o que você leu aqui vira um ano de estudo e prática. Conheça os 13 módulos ou tire suas dúvidas com a nossa equipe.</p>
+      <p class="acoes"><a class="btn ir-pos" href="/pos-graduacao-neurociencia-no-esporte/">Quero conhecer a pós</a>
+      <a class="btn claro" id="fim-whats" href="https://wa.me/551140403112?text=Oi!%20Li%20o%20artigo%20do%20celular%20e%20do%20passe%20e%20quero%20saber%20mais%20sobre%20a%20p%C3%B3s%20em%20neuroci%C3%AAncia." target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
     </section>
 
     <section class="fontes">
@@ -216,19 +215,8 @@
   var origem = new URLSearchParams();
   UTM.forEach(function (k) { if (q.get(k)) origem.set(k, q.get(k)); });
   if (!origem.get('utm_source')) { origem.set('utm_source', 'artigo'); origem.set('utm_campaign', 'celular-e-passe'); }
-  $('ir-pos').href += '?' + origem;
-  $('ir-academia').href += '?' + origem;
+  document.querySelectorAll('.ir-pos').forEach(function (a) { a.href += '?' + origem; });
 
-  // Pós para quem já se formou; Academia para atleta e pais, e para quem ainda não se formou.
-  function preparar(r) {
-    var pos = !r.g || (r.g <= 3 && !(r.p >= 5));
-    $('oferta-pos').hidden = !pos;
-    $('oferta-academia').hidden = pos;
-    if (!pos) $('fim-texto').textContent = 'Conte para a nossa equipe o que você vive no esporte e tire suas dúvidas.';
-    $('fim-whats').href = 'https://wa.me/551140403112?text=' + encodeURIComponent(pos
-      ? 'Oi! Li o artigo do celular e do passe e quero saber mais sobre a pós em neurociência.'
-      : 'Oi! Li o artigo do celular e do passe e quero saber como vocês podem me ajudar.');
-  }
   function liberar(focar) {
     trava.hidden = true; resto.hidden = false;
     if (focar) { resto.focus({ preventScroll: true }); window.scrollTo(0, resto.getBoundingClientRect().top + window.pageYOffset - 24); }
@@ -245,7 +233,6 @@
     fim = true;
     try { localStorage.setItem(CHAVE, JSON.stringify(resp)); } catch (e) {}
     if (window.fbq) fbq('track', 'Lead', { content_name: 'Artigo celular e passe' });
-    preparar(resp);
     liberar(true);
   }
   function enviar() {
@@ -309,7 +296,7 @@
     navigator.sendBeacon(DESTINO, new URLSearchParams(corpo()));
   });
 
-  try { var g = localStorage.getItem(CHAVE); if (g) { preparar(JSON.parse(g) || {}); liberar(false); } } catch (e) {}
+  try { var g = localStorage.getItem(CHAVE); if (g) liberar(false); } catch (e) {}
 })();
 </script>
 </body>
